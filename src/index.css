@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cyber-darkest: #000B0A;
+  --color-cyber-dark: #011A16;
+  --color-cyber-medium: #00A34C;
+  --color-cyber-neon: #37FF98;
+}
+
+@layer base {
+  body {
+    @apply bg-cyber-darkest text-white font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .cyber-grid {
+    background-image: linear-gradient(to right, rgba(55, 255, 152, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(55, 255, 152, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .cyber-glow {
+    box-shadow: 0 0 20px rgba(55, 255, 152, 0.3);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(55, 255, 152, 0.5);
+  }
+}
+
+@keyframes cyber-light-move {
+  0% { transform: translate(-100%, -100%) rotate(45deg); }
+  100% { transform: translate(200%, 200%) rotate(45deg); }
+}
+
+@keyframes pulse-move-horizontal {
+  0% { transform: translateX(-100%); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { transform: translateX(1200%); opacity: 0; }
+}
+
+@keyframes pulse-move-vertical {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(1200%); opacity: 0; }
+}
+
+.animate-pulse-h {
+  animation: pulse-move-horizontal var(--duration, 8s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.animate-pulse-v {
+  animation: pulse-move-vertical var(--duration, 10s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.scanline {
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(to bottom, transparent, rgba(55, 255, 152, 0.05), transparent);
+  animation: scanline 10s linear infinite;
+}
+
+.cyber-button-glow {
+  box-shadow: 0 0 15px rgba(55, 255, 152, 0.5);
+}
+
+.cyber-button-glow:hover {
+  box-shadow: 0 0 30px rgba(55, 255, 152, 0.8);
+}
+
+.mouse-glow {
+  background: radial-gradient(600px circle at var(--x) var(--y), rgba(55, 255, 152, 0.08), transparent 40%);
+}
+
